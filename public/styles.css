@@ -117,6 +117,15 @@ button:focus-visible {
   line-height: 0.98;
 }
 
+.masthead .product-name {
+  margin: 0 0 1rem;
+  color: var(--coral-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 .masthead p {
   max-width: 43rem;
   margin: 1.45rem auto 2rem;
