@@ -24,9 +24,20 @@ export const QUESTIONS = [
 
 function domainResult(answers, domain) {
   const questions = QUESTIONS.filter((question) => question.domain === domain);
-  const values = questions.map((question) => answers[question.id] ?? 0);
+  const responses = questions.map((question, index) => ({
+    value: answers[question.id] ?? 0,
+    theme: question.theme,
+    index,
+  }));
+  const values = responses.map((response) => response.value);
   const score = Math.round((values.reduce((total, value) => total + value, 0) / (questions.length * 3)) * 100);
-  return { score, highCount: values.filter((value) => value >= 2).length, themes: questions.filter((question) => (answers[question.id] ?? 0) >= 2).map((question) => question.theme).slice(0, 3) };
+  const themes = responses
+    .filter((response) => response.value >= 2)
+    .sort((left, right) => right.value - left.value || left.index - right.index)
+    .slice(0, 3)
+    .map((response) => response.theme);
+
+  return { score, highCount: values.filter((value) => value >= 2).length, themes };
 }
 
 export function scoreBand(score) {

@@ -175,6 +175,16 @@ function renderResults() {
       <p>${comparisonText(result)}</p>
       <p class="result-boundary">These scores describe how often experiences were reported. They cannot identify a cause or diagnose a condition.</p>
     </section>
+    <section class="next-steps" aria-labelledby="next-steps-title">
+      <h3 id="next-steps-title">Next steps &amp; support</h3>
+      <p>If these patterns affect your life, save a few real examples to discuss with a GP or qualified clinician.</p>
+      <p class="next-steps-label">Sources &amp; inspiration</p>
+      <ul class="next-steps-sources">
+        <li><a href="https://adhdguideline.aadpa.com.au/" target="_blank" rel="noreferrer">Australian ADHD Professionals Association guideline</a></li>
+        <li><a href="https://www.autismcrc.com.au/best-practice/sites/default/files/resources/ADAG_Information-for-adults-seeking-an-assessment.pdf" target="_blank" rel="noreferrer">Autism CRC information for adults seeking an assessment</a></li>
+      </ul>
+      <p class="next-steps-support">In Australia, if you are in immediate danger, call 000. You can also call Lifeline on 13 11 14. <a href="https://www.healthdirect.gov.au/mental-health-helplines" target="_blank" rel="noreferrer">Mental health helplines</a> list other support options.</p>
+    </section>
     <div class="result-actions" aria-label="Result actions">
       <button id="review-button" class="secondary-button" type="button">Review answers</button>
       <button id="restart-button" type="button">Start again</button>

@@ -102,7 +102,8 @@ button:focus-visible {
 .question-flow h2,
 .results-intro h2,
 .score-card h3,
-.comparison h3 {
+.comparison h3,
+.next-steps h3 {
   margin: 0;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -398,6 +399,56 @@ button:focus-visible {
 .comparison .result-boundary {
   color: var(--slate);
   font-size: 0.96rem;
+}
+
+.next-steps {
+  max-width: 54rem;
+  margin: clamp(2.5rem, 7vw, 5rem) auto 0;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+}
+
+.next-steps h3 {
+  color: var(--ink);
+  font-size: clamp(1.45rem, 3.5vw, 1.9rem);
+  font-weight: 650;
+}
+
+.next-steps > p {
+  max-width: 45rem;
+  margin: 0.9rem 0 0;
+}
+
+.next-steps-label {
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 750;
+}
+
+.next-steps-sources {
+  margin: 0.45rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.94rem;
+}
+
+.next-steps-sources li + li {
+  margin-top: 0.25rem;
+}
+
+.next-steps-support {
+  font-size: 0.94rem;
+}
+
+.next-steps a {
+  color: var(--ink);
+  text-decoration-color: var(--coral-dark);
+  text-underline-offset: 0.16rem;
+}
+
+.next-steps a:focus-visible {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.22rem;
 }
 
 .result-actions {
