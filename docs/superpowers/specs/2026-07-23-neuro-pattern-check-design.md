@@ -35,6 +35,18 @@ The site opens as a calm, direct one-page check-in rather than a clinical portal
 4. **Optional Sonnet explanation** — explicit action button, loading state, concise response, and retry-safe error message.
 5. **Footer** — local-data statement, sources/inspiration link list, and immediate-support link.
 
+## Accepted visual direction
+
+The visual reference is captured in `docs/superpowers/concepts/questionnaire-concept.png` and `docs/superpowers/concepts/results-concept.png`.
+
+- **Subject and job:** an anonymous, adult self-reflection check-in for friends; the page's job is to make one question and then one clear comparison easy to read.
+- **Palette:** mist `#F4F8FC`, cloud `#FFFFFF`, ink `#102A4C`, slate `#5A6E88`, line `#B9CBE0`, coral `#F06B4E`.
+- **Typography:** a humanist sans-serif system stack for controls and body; a restrained, high-contrast serif only for the completed-results title.
+- **Layout:** a centred reading column, open rather than card-heavy; the quiz uses a thin progress line, one prompt, and four equal answer controls. Results use three equal comparison columns on desktop and a single stack on mobile.
+- **Signature:** quiet branching-line paths at page edges, matching the theme of patterns connecting and diverging. They are decorative only and disappear when reduced motion is preferred.
+- **Allowed first-view copy:** `Pattern Check`, `A quick look at your patterns`, `Twenty private questions about attention, routines, sensory load and everyday impact. Nothing is saved.`, and `Start the check-in`.
+- **Intentional plan adjustment:** the implementation uses the pale, open visual system above rather than a dark gradient or an eyebrow label. This keeps the page closer to the generated reference and the requested simple personal-site feel.
+
 ## Scoring and results
 
 Each answer maps to 0–3. Each domain score is the average of its assigned answer values, normalised to 0–100 and rounded to a whole number. The score bands are deliberately descriptive:
