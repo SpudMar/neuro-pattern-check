@@ -127,19 +127,6 @@ button:focus-visible {
   min-width: min(100%, 15rem);
 }
 
-.page-footer {
-  width: min(100%, 62rem);
-  margin: 2rem auto 0;
-  border-top: 1px solid rgba(185, 203, 224, 0.78);
-  color: var(--slate);
-  font-size: 0.94rem;
-  text-align: center;
-}
-
-.page-footer p {
-  margin: 1rem 0 0;
-}
-
 .path-decoration {
   position: fixed;
   z-index: 0;
