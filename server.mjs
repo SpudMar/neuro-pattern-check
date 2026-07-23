@@ -11,9 +11,10 @@ const explanationError = 'The optional explanation could not load. Your local re
 const systemInstruction = 'Explain an anonymous self-reflection scorecard. Do not diagnose, estimate likelihood, give treatment advice, request personal data, or claim clinical validation. Use only scores and supplied labels. Write 100 to 160 plain-English words.';
 
 export function resolveMaxExplanationAttempts(value) {
-  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value)) return defaultMaxExplanationAttempts;
-  const parsed = Number(value);
-  return Number.isSafeInteger(parsed) && parsed <= defaultMaxExplanationAttempts
+  const parsed = typeof value === 'string' && /^[1-9]\d*$/.test(value)
+    ? Number(value)
+    : value;
+  return Number.isSafeInteger(parsed) && parsed >= 1 && parsed <= defaultMaxExplanationAttempts
     ? parsed
     : defaultMaxExplanationAttempts;
 }
@@ -29,6 +30,7 @@ export function createApp({
   maxExplanationAttempts = resolveMaxExplanationAttempts(process.env.MAX_AI_EXPLANATIONS),
 } = {}) {
   const app = express();
+  const resolvedMaxExplanationAttempts = resolveMaxExplanationAttempts(maxExplanationAttempts);
   let explanationAttempts = 0;
 
   app.use(express.json({ limit: '4kb', strict: true }));
@@ -47,7 +49,7 @@ export function createApp({
       return response.status(400).json({ error: explanationError });
     }
 
-    if (explanationAttempts >= maxExplanationAttempts) {
+    if (explanationAttempts >= resolvedMaxExplanationAttempts) {
       return response.status(429).json({ error: unavailableError });
     }
 

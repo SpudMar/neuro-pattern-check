@@ -76,6 +76,28 @@ test('uses the injected client once and returns a generic 429 after the configur
   });
 });
 
+test('caps an injected 101-attempt limit at 100 before returning 429', async () => {
+  const calls = [];
+  const client = {
+    async send(command) {
+      calls.push(command);
+      return { output: { message: { content: [{ text: 'A bounded explanation.' }] } } };
+    },
+  };
+
+  await withServer(createApp({ aiEnabled: true, client, maxExplanationAttempts: 101 }), async (baseUrl) => {
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      const response = await requestExplanation(baseUrl);
+      assert.equal(response.status, 200);
+    }
+
+    const overCap = await requestExplanation(baseUrl);
+    assert.equal(overCap.status, 429);
+    assert.deepEqual(await overCap.json(), { error: 'Optional explanation is unavailable.' });
+    assert.equal(calls.length, 100);
+  });
+});
+
 test('rejects invalid profiles before invoking the client', async () => {
   const client = { send: () => assert.fail('The client must not receive invalid profiles.') };
 
