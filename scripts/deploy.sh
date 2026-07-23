@@ -11,7 +11,6 @@ gcloud run deploy "$service_name" \
   --project="$project_id" \
   --region=australia-southeast1 \
   --source="$repository_root" \
-  --ignore-file="$repository_root/.gcloudignore" \
   --allow-unauthenticated \
   --min-instances=0 \
   --max-instances=1 \
