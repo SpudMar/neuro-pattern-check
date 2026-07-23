@@ -99,6 +99,57 @@ function scoreCard(domain, currentResult) {
   `;
 }
 
+async function requestExplanation() {
+  const button = document.querySelector('#explain-button');
+  const note = document.querySelector('#explain-note');
+  const explanationStatus = document.querySelector('#explanation-status');
+  const explanationOutput = document.querySelector('#explanation-output');
+
+  if (!button || !note || !explanationStatus || !explanationOutput || !result) return;
+
+  button.disabled = true;
+  button.textContent = 'Preparing explanation…';
+  note.textContent = 'Creating a short explanation from only your three scores and selected theme labels.';
+  explanationStatus.textContent = 'Loading your optional explanation.';
+  explanationOutput.hidden = true;
+  explanationOutput.textContent = '';
+  announce('Loading your optional explanation.');
+
+  try {
+    const response = await fetch('/api/explain', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(buildProfile(result)),
+    });
+    const payload = await response.json().catch(() => null);
+
+    if (!response.ok || typeof payload?.explanation !== 'string') {
+      if (response.status === 503 || response.status === 429) {
+        note.textContent = 'Optional explanation is unavailable. Your scores are still here.';
+        explanationStatus.textContent = 'Optional explanation unavailable.';
+        button.textContent = 'Explanation unavailable';
+        announce('Optional explanation is unavailable. Your scores are still here.');
+        return;
+      }
+
+      throw new Error('explanation unavailable');
+    }
+
+    explanationOutput.textContent = payload.explanation;
+    explanationOutput.hidden = false;
+    note.textContent = 'This optional reflection cannot diagnose a condition or explain why a pattern occurs.';
+    explanationStatus.textContent = 'Optional explanation ready.';
+    button.textContent = 'Explanation ready';
+    announce('Your optional explanation is ready.');
+  } catch {
+    note.textContent = 'Your scores are still here; the optional explanation could not load. Try again later.';
+    explanationStatus.textContent = 'Optional explanation could not load.';
+    button.disabled = false;
+    button.textContent = 'Try explanation again';
+    announce('Your scores are still here; the optional explanation could not load. Try again later.');
+  }
+}
+
 function renderResults() {
   const masthead = document.querySelector('.masthead');
   const checkIn = document.querySelector('#check-in');
@@ -107,9 +158,6 @@ function renderResults() {
   masthead.hidden = true;
   checkIn.hidden = true;
   results.hidden = false;
-
-  // The profile stays local until the optional explanation flow is added.
-  buildProfile(result);
 
   results.innerHTML = `
     <div class="results-intro">
@@ -132,8 +180,10 @@ function renderResults() {
       <button id="restart-button" type="button">Start again</button>
     </div>
     <div class="optional-explanation" aria-label="Optional explanation">
-      <button id="explain-button" class="outline-button" type="button" disabled aria-describedby="explain-note">Explain this profile</button>
-      <p id="explain-note">Optional explanation is unavailable in this local-only preview.</p>
+      <button id="explain-button" class="outline-button" type="button" aria-describedby="explain-note explanation-status">Explain this profile</button>
+      <p id="explain-note">Optional: when you choose this, only your three scores and selected theme labels are sent for a short explanation. Your answers stay in this browser.</p>
+      <p id="explanation-status" role="status"></p>
+      <p id="explanation-output" hidden></p>
     </div>
   `;
 
@@ -182,6 +232,11 @@ document.querySelector('#results').addEventListener('click', (event) => {
   if (event.target.closest('#review-button')) {
     index = QUESTIONS.length - 1;
     renderQuestion();
+    return;
+  }
+
+  if (event.target.closest('#explain-button')) {
+    void requestExplanation();
   }
 });
 
