@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A private, browser-only self-reflection check-in about everyday patterns.">
+    <title>Pattern Check</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <svg class="path-decoration path-decoration--top" viewBox="0 0 640 260" aria-hidden="true" focusable="false">
+      <path d="M640 30H400c-62 0-58 72-120 72H0" />
+      <path d="M640 64H414c-72 0-58 88-134 88H0" />
+      <path d="M640 98H430c-78 0-74 104-150 104H0" />
+      <path d="M640 132H454c-94 0-84 118-174 118H0" />
+      <path d="M640 166H480c-98 0-108 80-200 80H0" />
+    </svg>
+    <svg class="path-decoration path-decoration--bottom" viewBox="0 0 640 260" aria-hidden="true" focusable="false">
+      <path d="M0 30h240c62 0 58 72 120 72h280" />
+      <path d="M0 64h226c72 0 58 88 134 88h280" />
+      <path d="M0 98h210c78 0 74 104 150 104h280" />
+      <path d="M0 132h186c94 0 84 118 174 118h280" />
+      <path d="M0 166h160c98 0 108 80 200 80h280" />
+    </svg>
+    <main class="shell">
+      <header class="masthead">
+        <h1>A quick look at your patterns</h1>
+        <p>Twenty private questions about attention, routines, sensory load and everyday impact. Nothing is saved.</p>
+        <button id="start-button" type="button">Start the check-in</button>
+      </header>
+      <section id="check-in" hidden aria-labelledby="question-title"></section>
+      <section id="results" hidden aria-labelledby="results-title"></section>
+      <p id="status" class="sr-only" aria-live="polite"></p>
+      <footer class="page-footer">
+        <p>Your answers stay in this browser. They are never stored or shared.</p>
+      </footer>
+    </main>
+    <noscript>
+      <p class="noscript-message">This private check-in needs JavaScript to move through the questions. Nothing can be submitted without it.</p>
+    </noscript>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
