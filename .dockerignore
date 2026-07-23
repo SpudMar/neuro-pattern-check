@@ -1,0 +1,9 @@
+node_modules
+.git
+.worktrees
+.superpowers
+.env*
+docs
+tests
+coverage
+npm-debug.log*

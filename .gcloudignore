@@ -1,0 +1,13 @@
+.gcloudignore
+.git
+.gitignore
+#!include:.gitignore
+
+node_modules/
+.worktrees/
+.superpowers/
+.env*
+docs/
+tests/
+coverage/
+npm-debug.log*
