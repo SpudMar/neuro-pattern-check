@@ -1,6 +1,13 @@
 # Neuro Pattern Check
 
-A small, private browser-only reflection flow. Answers stay in memory for the current browser session and are cleared when the page is restarted or reloaded.
+A small, private, browser-first reflection flow. Answers and deterministic
+scoring stay local to the browser in the current session and are cleared when
+the page is restarted or reloaded.
+
+The optional server-side Bedrock explanation is explicitly opt-in: it is
+disabled in the normal release and runs only after a person chooses it on an
+AI-enabled deployment. That request sends only the calculated three aggregate
+scores and selected theme labels—not individual answers—to the server.
 
 ## Release checks
 
@@ -50,9 +57,11 @@ access.
 ./scripts/enable-ai.sh gen-lang-client-0462213794 neuro-pattern-check
 ```
 
-That script sets the app's runtime `MAX_AI_EXPLANATIONS=100` value and binds
-only the two dedicated Secret Manager references required by the runtime. It
-contains no credential values. Never substitute an administrator or LAIT
-credential, and do not enable Bedrock model-invocation logging. The deployment
-scripts deliberately do not make a live Bedrock call; any such invocation
-requires separate owner approval.
+That script sets `MAX_AI_EXPLANATIONS=100` and binds only the two dedicated
+Secret Manager references required by the runtime. The cap is a non-durable,
+in-memory attempt cap per Cloud Run instance; it resets when a container
+restarts or a revision is replaced, so it is not a global or durable
+release-wide budget. The script contains no credential values. Never substitute
+an administrator or LAIT credential, and do not enable Bedrock
+model-invocation logging. The deployment scripts deliberately do not make a
+live Bedrock call; any such invocation requires separate owner approval.
